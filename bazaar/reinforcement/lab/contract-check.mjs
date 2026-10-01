@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const subject = await import(process.argv.includes('--reference') ? '../_answers/reference.mjs' : './exercise.mjs');
+const {createTtlCache:c}=subject;
+test('miss and fresh hit',()=>{const cache=c(()=>1000);assert.equal(cache.get('x'),undefined);cache.set('x',42,2);assert.equal(cache.get('x'),42);});
+test('expiry boundary uses seconds converted to milliseconds',()=>{let t=1000;const cache=c(()=>t);cache.set('x','v',2);t=2999;assert.equal(cache.get('x'),'v');t=3000;assert.equal(cache.get('x'),undefined);t=3001;assert.equal(cache.get('x'),undefined);});
+test('all supported falsy values remain hits',()=>{const cache=c(()=>0);for(const value of [0,false,'',null]){cache.set('x',value,1);assert.equal(cache.get('x'),value);}});
+test('zero TTL expires immediately',()=>{const cache=c(()=>10);cache.set('x',1,0);assert.equal(cache.get('x'),undefined);});
+test('overwrite replaces expiry as well as value',()=>{let t=0;const cache=c(()=>t);cache.set('x','old',1);t=500;cache.set('x','new',2);t=1000;assert.equal(cache.get('x'),'new');t=2500;assert.equal(cache.get('x'),undefined);});
+test('delete reports physical removal',()=>{let t=0;const cache=c(()=>t);assert.equal(cache.delete('x'),false);cache.set('x',1,1);t=2000;assert.equal(cache.delete('x'),true);assert.equal(cache.get('x'),undefined);});
+test('invalid TTL and reserved sentinel are rejected',()=>{const cache=c(()=>0);for(const ttl of [-1,NaN,Infinity,'1'])assert.throws(()=>cache.set('x',1,ttl),RangeError);assert.throws(()=>cache.set('x',undefined,1),TypeError);});

@@ -1,0 +1,36 @@
+{
+  "project": "Bazaar",
+  "assumption_status": "hypothetical teaching load, not measured",
+  "calculations": [
+    {
+      "label": "Public catalog read exercise",
+      "kind": "readRps",
+      "args": {
+        "active": 10000,
+        "readsPerMinute": 6
+      },
+      "expected": 1000,
+      "unit": "requests/s"
+    },
+    {
+      "label": "Warm-cache origin load at 95 percent hits",
+      "kind": "originRps",
+      "args": {
+        "readsPerSecond": 1000,
+        "hitRate": 0.95
+      },
+      "expected": 50,
+      "unit": "requests/s"
+    },
+    {
+      "label": "Cold-cache origin load",
+      "kind": "originRps",
+      "args": {
+        "readsPerSecond": 1000,
+        "hitRate": 0
+      },
+      "expected": 1000,
+      "unit": "requests/s"
+    }
+  ]
+}

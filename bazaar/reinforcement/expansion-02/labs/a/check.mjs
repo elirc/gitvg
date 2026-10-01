@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const subject = await import(process.argv.includes('--reference') ? '../../_answers/a.mjs' : './exercise.mjs');
+const {catalogKey:k}=subject;const b={store:'Shop',locale:'en-us',currency:'USD'};
+test('normalizes explicitly equivalent inputs',()=>assert.equal(k({...b,locale:'en-US',currency:'usd',query:' Red  Hat '}),k({...b,query:'red hat'})));
+test('store case remains significant',()=>assert.notEqual(k(b),k({...b,store:'shop'})));
+test('currency and locale remain dimensions',()=>{assert.notEqual(k(b),k({...b,currency:'EUR'}));assert.notEqual(k(b),k({...b,locale:'fr-fr'}));});
+test('serialization preserves delimiter boundaries',()=>assert.notEqual(k({...b,store:'a:b',query:'c'}),k({...b,store:'a',query:'b:c'})));
+test('unsupported dimensions reject',()=>{for(const x of [{store:' '},{locale:'de-de'},{currency:'GBP'}])assert.throws(()=>k({...b,...x}),RangeError);});
+test('empty query is explicit and input stays unchanged',()=>{const x=Object.freeze(b);assert.equal(JSON.parse(k(x)).at(-1),'');assert.equal(x.store,'Shop');});

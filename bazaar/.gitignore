@@ -1,0 +1,17 @@
+node_modules/
+.turbo/
+.next/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+pr-*.md
+comment-*.md
+debate-*.md
+squash-*.md
+.course-ops/
+*.tsbuildinfo

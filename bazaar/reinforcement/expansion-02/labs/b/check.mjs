@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const subject = await import(process.argv.includes('--reference') ? '../../_answers/b.mjs' : './exercise.mjs');
+const {createGenerationCache:c}=subject;
+test('fresh token can fill',()=>{const x=c();assert.equal(x.fill(x.capture('A'),100),true);assert.equal(x.get('A'),100);});
+test('invalidation revokes pending fill even on miss',()=>{const x=c(),t=x.capture('A');x.invalidate('A');assert.equal(x.fill(t,100),false);assert.equal(x.get('A'),undefined);});
+test('new generation can populate',()=>{const x=c();x.invalidate('A');assert.equal(x.fill(x.capture('A'),120),true);});
+test('multiple invalidations reject old generation',()=>{const x=c(),t=x.capture('A');x.invalidate('A');x.invalidate('A');assert.equal(x.fill(t,1),false);});
+test('unrelated key stays valid',()=>{const x=c(),t=x.capture('B');x.invalidate('A');assert.equal(x.fill(t,2),true);});
+test('invalidation removes an existing value',()=>{const x=c();x.fill(x.capture('A'),3);x.invalidate('A');assert.equal(x.get('A'),undefined);});

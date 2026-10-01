@@ -1,0 +1,19 @@
+{
+  "name": "@bazaar/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "lint": "eslint src",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bazaar/db": "workspace:*",
+    "@bazaar/shared": "workspace:*",
+    "@bazaar/search": "workspace:*",
+    "fastify": "^5.0.0"
+  },
+  "devDependencies": { "typescript": "catalog:", "vitest": "catalog:" }
+}

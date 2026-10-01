@@ -1,0 +1,23 @@
+# Throwaway infra for the durable-execution lab. Non-default host ports so it can run next to the repo's
+# own packages/db/docker-compose.yml. Always start it with a project name:
+#   docker compose -p relay-training -f training/lab/docker-compose.yml up -d
+#   docker compose -p relay-training -f training/lab/docker-compose.yml down -v
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: relay
+      POSTGRES_PASSWORD: relay
+      POSTGRES_DB: relay
+    ports:
+      - "55442:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relay"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "56392:6379"

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const subject = await import(process.argv.includes('--reference') ? '../_interviewer/reference.mjs' : './exercise.mjs');
+const {pageCatalog:f}=subject;const r=(id,price)=>({id,price});
+test('orders by price then ID',()=>assert.deepEqual(f([r('b',1),r('c',2),r('a',1)],null,3).items.map(x=>x.id),['a','b','c']));
+test('cursor preserves equal-price unseen ties',()=>assert.deepEqual(f([r('a',1),r('b',1),r('c',2)],r('a',1),2).items.map(x=>x.id),['b','c']));
+test('only a remaining page produces a cursor',()=>{assert.deepEqual(f([r('a',1),r('b',2)],null,1).nextCursor,r('a',1));assert.equal(f([r('a',1)],null,1).nextCursor,null);});
+test('cursor need not identify an existing record',()=>assert.deepEqual(f([r('a',1),r('c',3)],r('b',2),2).items,[r('c',3)]));
+test('empty or beyond-last page is empty',()=>{assert.deepEqual(f([],null,1),{items:[],nextCursor:null});assert.deepEqual(f([r('a',1)],r('z',9),1).items,[]);});
+test('invalid limits reject',()=>{for(const n of [0,-1,1.5,NaN])assert.throws(()=>f([],null,n),RangeError);});
+test('input order remains unchanged',()=>{const rows=Object.freeze([Object.freeze(r('b',2)),Object.freeze(r('a',1))]);f(rows,null,1);assert.equal(rows[0].id,'b');});
