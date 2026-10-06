@@ -1,5 +1,7 @@
 # atlas-net
 
+> **Snapshot note (2026-10-06):** this folder is an older copy of [elirc/atlas-net](https://github.com/elirc/atlas-net), the canonical repository. Its `docs/getting-started.md` there adds a "break it, then explain it" practice section that this copy lacks.
+
 An Employer-of-Record (EOR) platform backend, in the style of Velocity Global / Deel, built with C# and .NET 10.
 
 Atlas lets client companies hire workers in countries where they have no legal entity. The platform owns the

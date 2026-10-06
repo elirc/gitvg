@@ -1,5 +1,7 @@
 # Relay
 
+> **Snapshot note (2026-10-06):** this folder is an older copy of [elirc/relay](https://github.com/elirc/relay), the canonical repository, which has since added `CURRICULUM.md` and a self-contained `rebuild/` project. The `training/` and `learn/` folders exist only in this copy.
+
 A workflow-automation platform (a Zapier-class clone: triggers, actions, multi-step "relays", a
 connector ecosystem, and a durable execution engine) — built as a **15-sprint upskilling curriculum**,
 where every sprint is one pull request loaded with teaching artifacts: heavily annotated code, ADRs,

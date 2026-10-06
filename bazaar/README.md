@@ -1,5 +1,7 @@
 # Bazaar
 
+> **Snapshot note (2026-10-06):** this folder is a copy of [elirc/bazaar](https://github.com/elirc/bazaar), the canonical repository. There, `SPEC.md` records how each open question was resolved and every `docs/curriculum/sprint-NN.md` gains a "Ground truth" section; read those versions. The `reinforcement/` and `training/` folders exist only in this copy.
+
 Bazaar is a Shopify-lite commerce platform and a fifteen-sprint systems-design
 course. It teaches one system through two audiences: a fast, aggressively cached
 storefront for buyers and a fresh, consistency-critical back office for merchants.

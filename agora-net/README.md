@@ -1,5 +1,7 @@
 # agora-net
 
+> **Snapshot note (2026-10-06):** this folder is an older copy of [elirc/agora-net](https://github.com/elirc/agora-net), the canonical repository. Its `docs/getting-started.md` there adds a "break it, then explain it" practice section that this copy lacks.
+
 An e-commerce platform backend built with C# / .NET 10 and ASP.NET Core Web API — catalog, inventory, guest and account carts, checkout with stock reservation, zone-based tax, shipping methods, gift cards, discounts, reviews, wishlists, returns (RMA), partial fulfillment, webhooks, and admin reporting, all behind JWT auth with an admin role.
 
 ## Solution layout

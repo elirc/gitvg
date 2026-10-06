@@ -1,5 +1,7 @@
 # Atlas — a Global Employment (EOR) Platform, Built as a Curriculum
 
+> **Snapshot note (2026-10-06):** this folder is a copy of [elirc/atlas](https://github.com/elirc/atlas), the canonical repository. The `LEARNER-GUIDE.md` there adds an "After the fifteen sprints" reading order (flaw ledger, retrospective, postmortems, runbooks). The `training/` folder exists only in this copy.
+
 Atlas is an **Employer of Record (EOR) platform** in the mold of Velocity Global's Pebl: it lets a
 company (a "Client Org") hire, onboard, pay, and manage employees and contractors across countries
 without owning a legal entity in each one.

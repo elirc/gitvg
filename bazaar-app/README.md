@@ -1,5 +1,7 @@
 # Bazaar
 
+> **Snapshot note (2026-10-06):** this folder is an older copy of [elirc/bazaar-app](https://github.com/elirc/bazaar-app), the canonical repository. Its `docs/getting-started.md` there adds a "Using this codebase to level up" exercise section that this copy lacks.
+
 A Shopify-Lite e-commerce application: a customer **storefront** (browse, search, cart,
 checkout, accounts, reviews, wishlists, returns, tracking) and an **admin** back office
 (catalog, orders & fulfilment, discounts, reviews, returns, gift cards, tax, reports &

@@ -1,5 +1,7 @@
 # Meridian — Global Employment Platform
 
+> **Snapshot note (2026-10-06):** Meridian was planned here, but this repository holds no Meridian code, no `elirc/meridian` repository exists, and the flaw ledger in `docs/sprints/` still lists every row as `planned`. The same EOR domain was later built as the Atlas course in C#/.NET ([elirc/atlas](https://github.com/elirc/atlas)). Apart from `docs/` and `tools/`, each top-level folder in this repository is a snapshot copy of a separate repository under `github.com/elirc/` (`astra/` lives on as `elirc/gitvg-astra`).
+
 ## Project Spec & 15-Sprint Upskilling Curriculum
 
 **Version:** 1.0 · **Date:** 2026-07-09 · **Repo:** `gitvg`

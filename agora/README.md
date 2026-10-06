@@ -1,5 +1,7 @@
 # Agora — an Ecommerce Web App, Built as a Curriculum
 
+> **Snapshot note (2026-10-06):** this folder is an older copy of [elirc/agora](https://github.com/elirc/agora), the canonical repository. Its README, `LEARNER-GUIDE.md` and `docs/sprints/README.md` there now state which sprints have merged (1–6) and which are still playbooks; read those versions rather than this copy.
+
 Agora is a **single-store ecommerce web application** in the mold of a small Shopify-powered
 shop: a storefront where shoppers browse a catalog, hold a cart, and check out; and an admin
 back-office where the store team manages products, pricing, inventory, promotions, and orders.

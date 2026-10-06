@@ -1,5 +1,7 @@
 # Sprint Playbooks
 
+> **Snapshot note (2026-10-06):** no Meridian code or sprint PRs exist in this repository. See the note at the top of [SPEC.md](../../SPEC.md).
+
 Execution scripts for the 15-sprint build of **Meridian** (see [SPEC.md](../../SPEC.md)). The AI authors all code, commits, PRs, teaching comments, and design-debate threads; the junior engineer **observes and studies** each merged PR.
 
 **Start here:** [00-workflow.md](00-workflow.md) — the standard ritual (Phases A–G) every sprint follows. Each sprint file below only specifies what is unique to that sprint: the ordered commit narrative, teaching-comment placements, planted debates, and post-merge steps.
